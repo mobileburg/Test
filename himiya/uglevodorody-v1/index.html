@@ -32,13 +32,51 @@
 .f svg { display: block; }
 .ans { font-weight: 600; color: #1f6b25; }
 .type { display: inline-block; padding: 1px 8px; border-radius: 7px; background: #e8effc; color: #0b57d0; font-size: 0.85rem; font-weight: 600; }
+.part { margin: 10px 0 4px; }
+.pl { display: block; margin: 0 0 6px; font: 600 0.95rem/1.4 system-ui, sans-serif; color: #2a3140; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.row input { flex: 1 1 200px; min-width: 0; padding: 9px 11px; border: 1px solid #b9c2d3; border-radius: 9px; font: 1rem system-ui, sans-serif; }
+.row button, .types button { padding: 8px 13px; border: 1px solid #1a1a1a; border-radius: 9px; background: #1a1a1a; color: #fff; font: 600 0.9rem system-ui, sans-serif; cursor: pointer; }
+.row button:disabled { opacity: 0.4; cursor: default; }
+.cnt { font: 0.9rem system-ui, sans-serif; color: #556; }
+.fb { font: 0.93rem/1.45 system-ui, sans-serif; }
+.fb:empty { display: none; }
+.fb.ok, .fb.bad { margin: 6px 0; padding: 8px 11px; border-radius: 8px; }
+.fb.ok { background: #eef8f1; border: 1px solid #2f8f4e; color: #1f5f33; }
+.fb.bad { background: #fff1ef; border: 1px solid #c43c3c; color: #7a1f1f; }
+.item.solved h3 { color: #1f6b25; }
+.done-mark { margin-left: 6px; padding: 1px 8px; border-radius: 8px; background: #e3f3e5; color: #1f6b25; font-size: 0.82rem; }
+.steps button.pulse { animation: pulse 1.2s ease-out 2; border-color: #e0a800; background: #fff8e6; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(224,168,0,.6); } 100% { box-shadow: 0 0 0 12px rgba(224,168,0,0); } }
+.mb { border: 1px solid #dde3ee; border-radius: 12px; background: #fafbfd; padding: 8px; user-select: none; -webkit-user-select: none; }
+.mb-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; }
+.mb-tools button { padding: 6px 11px; border: 1px solid #b9c2d3; border-radius: 9px; background: #fff; font: 0.88rem system-ui, sans-serif; cursor: pointer; }
+.mb-tools button.on { background: #c43c3c; border-color: #c43c3c; color: #fff; }
+.mb-ball { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #2b2b2b; background: #fff; display: grid; place-items: center; font: 700 0.95rem system-ui, sans-serif; cursor: grab; touch-action: none; }
+.mb-ghost { position: fixed; z-index: 60; pointer-events: none; }
+.mb-field { display: block; width: 100%; max-width: 480px; height: auto; touch-action: none; background: #fff; border-radius: 8px; cursor: pointer; }
+.mb.erasing .mb-field { cursor: crosshair; outline: 2px dashed #c43c3c; }
+.mb-status { margin: 6px 2px 0; font: 0.88rem/1.4 system-ui, sans-serif; color: #445; }
+.mb-bad { color: #c43c3c; }
+.part.locked .mb { pointer-events: none; opacity: 0.85; border-color: #2f8f4e; }
+.isos { display: grid; gap: 8px; margin: 8px 0 0; }
+.iso { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid #dde3ee; border-radius: 10px; background: #fff; }
+.iso.ok { border-color: #2f8f4e; background: #f6fbf7; }
+.iso .pic { flex: 0 0 auto; max-width: 100%; overflow-x: auto; }
+.iso .pic svg { display: block; }
+.iso-body { flex: 1 1 220px; min-width: 0; }
+.types { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.types button { background: #fff; color: #1a1a1a; border-color: #b9c2d3; font-weight: 500; }
+.types button.right { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+.types button.wrong { background: #fff3f3; border-color: #e0b4b4; color: #8a1f1f; text-decoration: line-through; }
+.types button:disabled { cursor: default; }
 </style>
 </head>
 <body>
 
 <p class="crumbs"><a href="../../index.html">Главная</a> / <a href="../index.html">Химия</a> / Углеводороды: вариант 1</p>
 <h1>Строение и изомерия углеводородов</h1>
-<p class="lead">Разбор трёх заданий самостоятельной (вариант 1). Сначала попробуй сам в тетради, если застрял — открывай подсказки по очереди, потом сверься с решением.</p>
+<p class="lead">Разбор трёх заданий самостоятельной (вариант 1). Собирай молекулы прямо на экране: нажми на точку — появится атом углерода, веди от атома к соседней точке — получится связь, нажми на связь — она станет двойной, потом тройной. Водород дописывается сам. Названия вписывай в поле. Ошибся — открой подсказку; решение откроется после двух попыток.</p>
 
 <details class="about" id="about">
   <summary>Справка: чем отличаются классы и виды изомерии</summary>
@@ -57,6 +95,8 @@
 
 <div id="tasks"></div>
 
+<script src="chem.js"></script>
+<script src="builder.js"></script>
 <script>
 (function () {
   const track = (type, data) => window.Portal && Portal.track(type, data);
@@ -244,6 +284,49 @@
     }
   ];
 
+  const PARTS = {
+    "1a": [{ type: "build", label: "Собери 2,3-диметилбутан", target: "2,3-диметилбутан" }],
+    "1b": [{ type: "build", label: "Собери 3-метилпентен-1", target: "3-метилпентен-1" }],
+    "1v": [{ type: "build", label: "Собери 4-метилгексин-2", target: "4-метилгексин-2" }],
+    "1g": [{ type: "build", label: "Собери 2-метилбутадиен-1,3", target: "2-метилбутадиен-1,3" }],
+    "2a": [
+      { type: "name", label: "б) Как называется вещество CH₃–CH₂–CH=CH₂?", answer: "бутен-1" },
+      { type: "build", label: "а) Собери его гомолог с шестью атомами углерода", target: "гексен-1", homolog: "бутен-1" },
+      { type: "name", label: "Как называется этот гомолог?", answer: "гексен-1" }
+    ],
+    "2v": [{ type: "isomers", ref: "бутен-1", need: 2, askType: false }],
+    "3a": [{ type: "isomers", ref: "пентан", need: 2, askType: true }],
+    "3b": [{ type: "isomers", ref: "бутен-1", need: 2, askType: true }],
+    "3v": [{ type: "isomers", ref: "бутадиен-1,3", need: 2, askType: true }]
+  };
+  const TYPES = { skeleton: "углеродного скелета", position: "положения кратной связи", inter: "межклассовая", geo: "геометрическая (цис-/транс-)" };
+  const fml = (f) => f.replace(/(\d+)/g, "<sub>$1</sub>");
+  const SUFFIX = { "алкан": "«-ан» — все связи одинарные", "алкен": "«-ен» — одна двойная связь", "алкин": "«-ин» — одна тройная связь", "алкадиен": "«-диен» — две двойные связи" };
+
+  function checkMol(m) {
+    const inf = Chem.info(m);
+    if (!m.n) return { err: "Поле пустое — собери молекулу из атомов." };
+    if (inf.over.length) return { err: "У одного из атомов углерода больше четырёх связей (он подсвечен красным). Углерод четырёхвалентен." };
+    if (!inf.conn) return { err: "Не все атомы соединены — молекула должна быть одним целым." };
+    return { inf };
+  }
+
+  function diagBuild(part, m) {
+    const c = checkMol(m);
+    if (c.err) return { ok: false, msg: c.err };
+    const want = Chem.byName[part.target], wi = want.info, inf = c.inf;
+    if (Chem.lookup(m) === want) return { ok: true, msg: "Верно! Это " + want.name + ", " + fml(wi.formula) + " — " + wi.cls + "." };
+    const got = Chem.lookup(m);
+    if (part.homolog) {
+      if (inf.n !== wi.n) return { ok: false, msg: "Атомов углерода " + inf.n + ", а нужно 6." };
+      if (inf.cls !== Chem.byName[part.homolog].info.cls) return { ok: false, msg: "У тебя " + inf.cls + ", а гомолог должен быть того же класса, что и бутен-1 — алкен." };
+      return { ok: false, msg: "Это алкен C<sub>6</sub>H<sub>12</sub>" + (got ? " (" + got.name + ")" : "") + ", но строение другое. Гомолог сохраняет строение бутена-1: цепь без разветвлений, двойная связь у крайнего атома." };
+    }
+    if (inf.n !== wi.n) return { ok: false, msg: "Атомов углерода у тебя " + inf.n + ", а в " + want.name + " их " + wi.n + ": посчитай атомы главной цепи (корень названия) и радикалов." };
+    if (inf.cls !== wi.cls) return { ok: false, msg: "У тебя получился " + inf.cls + " (" + fml(inf.formula) + "), а нужен " + wi.cls + ": " + (SUFFIX[wi.cls] || "проверь кратные связи") + "." };
+    return { ok: false, msg: "Формула верная (" + fml(inf.formula) + "), но строение другое" + (got ? ": получился <b>" + got.name + "</b> — это изомер нужного вещества" : "") + ". Проверь длину главной цепи и номера, к которым присоединены радикалы и кратные связи." };
+  }
+
   const root = document.getElementById("tasks");
   TASKS.forEach((t) => {
     const box = document.createElement("section");
@@ -252,11 +335,164 @@
     t.items.forEach((it) => {
       const el = document.createElement("div");
       el.className = "item";
-      el.innerHTML = "<h3>" + it.title + "</h3><div class='steps'><button type='button' class='h'>Подсказка 1 из 3: " + LEVELS[0] + "</button>" +
-        "<button type='button' class='sol'>Показать решение</button><button type='button' class='ai' hidden>Спросить помощника</button></div><div class='out'></div>";
+      el.innerHTML = "<h3>" + it.title + " <span class='done-mark' hidden>✔ решено</span></h3><div class='parts'></div>" +
+        "<div class='steps'><button type='button' class='h'>Подсказка 1 из 3: " + LEVELS[0] + "</button>" +
+        "<button type='button' class='sol' disabled>Решение — после двух попыток</button><button type='button' class='ai' hidden>Спросить помощника</button></div><div class='out'></div>";
       const hBtn = el.querySelector(".h"), sBtn = el.querySelector(".sol"), aBtn = el.querySelector(".ai"), out = el.querySelector(".out");
-      let lvl = 0, shown = false;
+      const partsBox = el.querySelector(".parts");
+      let lvl = 0, shown = false, tries = 0, solved = false, t0 = Date.now();
+      const parts = PARTS[it.id];
+      const done = parts.map(() => false);
+
+      function unlock() {
+        if (shown) return;
+        if (solved || tries >= 2 || lvl >= 3) { sBtn.disabled = false; sBtn.textContent = "Показать решение"; }
+        else sBtn.textContent = "Решение — после " + (2 - tries === 1 ? "ещё одной попытки" : "двух попыток");
+      }
+      function nudge() {
+        if (lvl < 3) {
+          hBtn.classList.remove("pulse"); void hBtn.offsetWidth; hBtn.classList.add("pulse");
+          return " Открой подсказку " + (lvl + 1) + " «" + LEVELS[lvl] + "» — кнопка ниже.";
+        }
+        return " Все подсказки уже открыты — перечитай последнюю" + (tries >= 2 ? " или открой решение." : ".");
+      }
+      function result(fb, ok, msg, part) {
+        fb.className = "fb " + (ok ? "ok" : "bad");
+        fb.innerHTML = msg + (ok ? "" : nudge());
+        if (!ok) tries++;
+        track("him_check", { task: it.id, part, ok });
+        unlock();
+      }
+      function partDone(i) {
+        done[i] = true;
+        if (done.every(Boolean) && !solved) {
+          solved = true;
+          el.classList.add("solved");
+          el.querySelector(".done-mark").hidden = false;
+          track("him_solved", { task: it.id, tries, hint: lvl, solution: shown, sec: Math.round((Date.now() - t0) / 1000) });
+          unlock();
+        }
+      }
+
+      parts.forEach((p, i) => {
+        const pe = document.createElement("div");
+        pe.className = "part";
+        partsBox.appendChild(pe);
+        if (p.type === "name") {
+          pe.innerHTML = "<label class='pl'>" + p.label + "</label><div class='row'><input type='text' autocomplete='off' spellcheck='false' placeholder='Название, например: 2-метилбутан'><button type='button' class='go'>Проверить</button></div><div class='fb'></div>";
+          const inp = pe.querySelector("input"), fb = pe.querySelector(".fb");
+          const go = () => {
+            const v = inp.value.trim();
+            if (!v) { fb.className = "fb bad"; fb.textContent = "Впиши название."; return; }
+            const want = Chem.byName[p.answer];
+            if (Chem.nameMatches(v, want)) { result(fb, true, "Верно: " + want.name + ".", i); inp.disabled = true; pe.querySelector(".go").disabled = true; partDone(i); return; }
+            const other = Chem.findByName(v);
+            result(fb, false, other ? "«" + other.name + "» — другое вещество (" + fml(other.info.formula) + ")." : "Не то название. Корень — по числу атомов главной цепи, суффикс — по типу связей, цифра — номер атома, с которого начинается кратная связь.", i);
+          };
+          pe.querySelector(".go").onclick = go;
+          inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+        }
+        if (p.type === "build") {
+          pe.innerHTML = "<label class='pl'>" + p.label + "</label><div class='mbx'></div><div class='row'><button type='button' class='go'>Проверить молекулу</button></div><div class='fb'></div>";
+          const fb = pe.querySelector(".fb");
+          const b = MolBuilder(pe.querySelector(".mbx"), { onChange: () => { if (!done[i]) fb.className = "fb"; } });
+          pe.querySelector(".go").onclick = () => {
+            if (done[i]) return;
+            const r = diagBuild(p, b.mol());
+            if (!b.mol().n) { fb.className = "fb bad"; fb.innerHTML = r.msg; return; }
+            result(fb, r.ok, r.msg, i);
+            if (r.ok) { pe.querySelector(".go").disabled = true; pe.classList.add("locked"); partDone(i); }
+          };
+        }
+        if (p.type === "isomers") {
+          const ref = Chem.byName[p.ref];
+          pe.innerHTML = "<label class='pl'>Собери изомер " + (p.ref === "бутен-1" ? "бутена-1" : p.ref === "пентан" ? "пентана" : "бутадиена-1,3") + " (" + fml(ref.info.formula) + ") и нажми «Добавить». Нужно " + p.need + ", можно больше." +
+            (p.askType ? " Для каждого назови вещество и выбери тип изомерии." : " Каждый назови.") + "</label>" +
+            "<div class='mbx'></div><div class='row'><button type='button' class='go'>Добавить изомер</button><span class='cnt'></span></div><div class='fb'></div><div class='isos'></div>";
+          const fb = pe.querySelector(".fb"), list = pe.querySelector(".isos"), cnt = pe.querySelector(".cnt");
+          const b = MolBuilder(pe.querySelector(".mbx"), { onChange: () => { fb.className = "fb"; } });
+          const got = [];
+          const refresh = () => {
+            const k = got.filter((g) => g.ok).length;
+            cnt.textContent = "Готово: " + Math.min(k, p.need) + " из " + p.need + (k > p.need ? " (+" + (k - p.need) + ")" : "");
+            if (k >= p.need && !done[i]) partDone(i);
+          };
+          refresh();
+          pe.querySelector(".go").onclick = () => {
+            const m = b.mol(), c = checkMol(m);
+            if (c.err) { if (!m.n) { fb.className = "fb bad"; fb.innerHTML = c.err; return; } return result(fb, false, c.err, i); }
+            const canon = Chem.canon(m);
+            if (canon === Chem.canon(ref.m)) return result(fb, false, "Это само исходное вещество — " + ref.name + ", просто нарисованное по-другому. Изомер должен отличаться строением.", i);
+            if (c.inf.formula !== ref.info.formula) return result(fb, false, "Это не изомер: у тебя " + fml(c.inf.formula) + ", а у " + ref.name + " — " + fml(ref.info.formula) + ". У изомеров одинаковая молекулярная формула.", i);
+            if (got.some((g) => g.canon === canon)) return result(fb, false, "Этот изомер уже есть в списке — он нарисован иначе, но это то же вещество.", i);
+            const known = Chem.lookup(m), type = Chem.isomerType(m, ref.m);
+            const g = { canon, known, type, ok: false, nameOk: !known, typeOk: !p.askType };
+            got.push(g);
+            fb.className = "fb ok";
+            fb.innerHTML = "Да, это изомер (" + fml(c.inf.formula) + ", " + c.inf.cls + "). Теперь " + (p.askType ? "назови его и выбери тип изомерии." : "назови его.");
+            track("him_check", { task: it.id, part: i, ok: true });
+            const card = document.createElement("div");
+            card.className = "iso";
+            card.innerHTML = "<div class='pic'>" + MolBuilder.svg(b.state()) + "</div><div class='iso-body'>" +
+              "<div class='row'><input type='text' autocomplete='off' spellcheck='false' placeholder='Название изомера'><button type='button' class='nm'>Проверить</button></div>" +
+              (p.askType ? "<div class='types'>" + Object.keys(TYPES).map((k) => "<button type='button' data-t='" + k + "'>" + TYPES[k] + "</button>").join("") + "</div>" : "") +
+              "<div class='fb'></div></div>";
+            list.appendChild(card);
+            const cfb = card.querySelector(".fb"), inp = card.querySelector("input");
+            const finish = () => {
+              if (g.nameOk && g.typeOk && !g.ok) {
+                g.ok = true;
+                card.classList.add("ok");
+                cfb.className = "fb ok";
+                cfb.innerHTML = "Принято: <b>" + (known ? known.name : "изомер") + "</b>, изомерия " + TYPES[type] + ".";
+                refresh();
+              }
+            };
+            if (!known) {
+              inp.placeholder = "Название (по желанию)";
+              cfb.className = "fb";
+              cfb.innerHTML = "Этого изомера нет в моём справочнике — структура засчитана, название сверь с учителем.";
+            }
+            const nm = () => {
+              if (!known || g.nameOk) return finish();
+              const v = inp.value.trim();
+              if (!v) { cfb.className = "fb bad"; cfb.textContent = "Впиши название."; return; }
+              if (Chem.nameMatches(v, known)) { g.nameOk = true; inp.disabled = true; card.querySelector(".nm").disabled = true; cfb.className = "fb ok"; cfb.innerHTML = "Название верное." + (g.typeOk ? "" : " Теперь выбери тип изомерии."); track("him_check", { task: it.id, part: i, ok: true }); return finish(); }
+              const other = Chem.findByName(v);
+              result(cfb, false, other ? "«" + other.name + "» — другое вещество." : "Название не подходит. Найди самую длинную цепь, пронумеруй её с того конца, ближе к которому кратная связь (или радикал), и собери название: номера радикалов + корень + суффикс + номер связи.", i);
+            };
+            card.querySelector(".nm").onclick = nm;
+            inp.addEventListener("keydown", (e) => { if (e.key === "Enter") nm(); });
+            card.querySelectorAll(".types button").forEach((tb) => {
+              tb.onclick = () => {
+                if (g.typeOk) return;
+                if (tb.dataset.t === type) {
+                  tb.classList.add("right");
+                  card.querySelectorAll(".types button").forEach((x) => { x.disabled = true; });
+                  g.typeOk = true;
+                  track("him_check", { task: it.id, part: i, ok: true });
+                  cfb.className = "fb ok";
+                  cfb.innerHTML = "Тип верный." + (g.nameOk ? "" : " Теперь проверь название.");
+                  return finish();
+                }
+                tb.classList.add("wrong");
+                tb.disabled = true;
+                const why = {
+                  skeleton: "Цепь у этого изомера устроена так же, а меняется другое.",
+                  position: "Кратная связь тут ни при чём или изменилось не только её место.",
+                  inter: "Вещество того же класса, что и исходное, — межклассовой изомерия не будет.",
+                  geo: "Цис-/транс-изомерия — про расположение групп у двойной связи в пространстве; на плоском скелете её не видно."
+                }[tb.dataset.t];
+                result(cfb, false, "Не тот тип. " + why + " Сравни: другой класс? другая цепь? другое место кратной связи?", i);
+              };
+            });
+            b.clear();
+          };
+        }
+      });
+
       hBtn.onclick = () => {
+        hBtn.classList.remove("pulse");
         const d = document.createElement("div");
         d.className = "hint";
         d.innerHTML = "<b>" + LEVELS[lvl] + ".</b> " + it.hints[lvl];
@@ -265,16 +501,17 @@
         track("him_hint", { task: it.id, level: lvl });
         if (lvl < 3) hBtn.textContent = "Подсказка " + (lvl + 1) + " из 3: " + LEVELS[lvl];
         else { hBtn.disabled = true; hBtn.textContent = "Все подсказки открыты"; }
+        unlock();
       };
       sBtn.onclick = () => {
-        if (shown) return;
+        if (shown || sBtn.disabled) return;
         shown = true;
         const d = document.createElement("div");
         d.className = "sol-box";
         d.innerHTML = it.sol();
         out.appendChild(d);
         sBtn.disabled = true;
-        track("him_solution", { task: it.id, hint: lvl });
+        track("him_solution", { task: it.id, hint: lvl, tries });
       };
       const showAi = () => { aBtn.hidden = !window.PortalAssistant; };
       showAi();

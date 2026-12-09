@@ -247,6 +247,8 @@ window.addEventListener("DOMContentLoaded", async () => {
         case "mod_skip": return "Модуль: перешёл к другому уравнению, не решив (" + (MOD[d.topic] || d.topic) + ")";
         case "mod_hand": return d.ok ? "Модуль: распознан ответ от руки (" + (MOD[d.topic] || d.topic) + ")" : "<span class='bad'>Не удалось распознать запись от руки</span>";
         case "mod_ai": return "Спросил помощника про уравнение с модулем (" + (MOD[d.topic] || d.topic) + ")";
+        case "him_solved": return "<span class='ok'>Химия, углеводороды: решил задание " + esc(d.task) + "</span>" + (d.sec ? " за " + dur(d.sec) : "") + (d.hint ? ", подсказок: " + d.hint : ", без подсказок") + (d.tries ? ", ошибок: " + d.tries : "") + (d.solution ? ", после просмотра решения" : "");
+        case "him_check": return "Химия, углеводороды (задание " + esc(d.task) + "): " + (d.ok ? "<span class='ok'>верно</span>" : "<span class='bad'>ошибка</span>");
         case "him_hint": return "Химия, углеводороды: открыл подсказку " + d.level + " из 3 (задание " + esc(d.task) + ")";
         case "him_solution": return "Химия, углеводороды: открыл решение задания " + esc(d.task) + (d.hint ? " (после подсказок: " + d.hint + ")" : " (без подсказок)");
         case "him_ai": return "Химия, углеводороды: спросил помощника (задание " + esc(d.task) + ")";
@@ -262,7 +264,7 @@ window.addEventListener("DOMContentLoaded", async () => {
         '<div class="cardn"><b>' + new Set(asks.map((a) => dayKey(a.ts))).size + "</b><small>дней с вопросами</small></div></div>"
       : '<p class="empty">Пока не задавал вопросов.</p>');
 
-    const jr = events.filter((e) => showAll || !["time", "ru_answer", "ai_answer", "alg_check", "pf_check", "mod_check"].includes(e.type)).slice(-80).reverse();
+    const jr = events.filter((e) => showAll || !["time", "ru_answer", "ai_answer", "alg_check", "pf_check", "mod_check", "him_check"].includes(e.type)).slice(-80).reverse();
     h += "<h2>Журнал</h2><div class='btns'><label><input type='checkbox' id='all'" + (showAll ? " checked" : "") + "> показывать все события (каждый ответ и время на странице)</label></div>" +
       (jr.length ? "<div class='scroll'><table><tr><th>Дата и время</th><th>Раздел</th><th>Событие</th></tr>" + jr.map((e) => "<tr><td style='white-space:nowrap'>" + dt(e.ts) + "</td><td>" + esc(section(e.page)) + "</td><td>" + label(e) + "</td></tr>").join("") + "</table></div>" : '<p class="empty">Событий пока нет.</p>');
 
