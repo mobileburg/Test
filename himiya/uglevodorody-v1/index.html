@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разбор: строение и изомерия углеводородов (вариант 1)</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/portal-config.js"></script>
+<script src="../../assets/portal.js" defer></script>
+<style>
+.about { margin: 0 0 18px; padding: 10px 14px; border: 1px solid #cfe0f7; border-left: 4px solid #0b57d0; border-radius: 8px; background: #f4f8fe; font: 0.95rem/1.5 system-ui, sans-serif; color: #2a3140; }
+.about summary { cursor: pointer; font-weight: 600; color: #0b57d0; }
+.tw { overflow-x: auto; margin: 8px 0; }
+.about table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.about td, .about th { padding: 4px 6px; border-bottom: 1px solid #dce6f5; text-align: left; vertical-align: top; }
+.task { margin: 0 0 22px; padding: 14px 16px; border: 1px solid #dde3ee; border-radius: 12px; background: #fff; }
+.task h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.q { margin: 0 0 10px; font: 0.98rem/1.5 system-ui, sans-serif; color: #2a3140; }
+.item { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px dashed #dde3ee; }
+.item h3 { margin: 0 0 8px; font: 600 1.02rem system-ui, sans-serif; color: #1f2430; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.steps button { padding: 7px 12px; border: 1px solid #b9c2d3; border-radius: 9px; background: #fff; font: 0.9rem system-ui, sans-serif; cursor: pointer; }
+.steps button:disabled { opacity: 0.45; cursor: default; }
+.steps button.sol { border-color: #0b57d0; color: #0b57d0; }
+.steps button.ai { border-color: #7a4cc2; color: #7a4cc2; }
+.hint, .sol-box { margin: 8px 0 0; padding: 9px 12px; border-radius: 8px; font: 0.95rem/1.5 system-ui, sans-serif; }
+.hint { background: #fff8e6; border-left: 4px solid #e0a800; }
+.hint b { color: #8a6100; }
+.sol-box { background: #f1f8f2; border-left: 4px solid #2e7d32; }
+.sol-box p { margin: 6px 0; }
+.f { overflow-x: auto; margin: 6px 0; }
+.f svg { display: block; }
+.ans { font-weight: 600; color: #1f6b25; }
+.type { display: inline-block; padding: 1px 8px; border-radius: 7px; background: #e8effc; color: #0b57d0; font-size: 0.85rem; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<p class="crumbs"><a href="../../index.html">Главная</a> / <a href="../index.html">Химия</a> / Углеводороды: вариант 1</p>
+<h1>Строение и изомерия углеводородов</h1>
+<p class="lead">Разбор трёх заданий самостоятельной (вариант 1). Сначала попробуй сам в тетради, если застрял — открывай подсказки по очереди, потом сверься с решением.</p>
+
+<details class="about" id="about">
+  <summary>Справка: чем отличаются классы и виды изомерии</summary>
+  <div class="tw"><table>
+    <tr><th>Класс</th><th>Связи</th><th>Общая формула</th><th>Суффикс</th></tr>
+    <tr><td>Алканы</td><td>только одинарные C–C</td><td>C<sub>n</sub>H<sub>2n+2</sub></td><td>-ан</td></tr>
+    <tr><td>Алкены</td><td>одна двойная C=C</td><td>C<sub>n</sub>H<sub>2n</sub></td><td>-ен</td></tr>
+    <tr><td>Алкины</td><td>одна тройная C≡C</td><td>C<sub>n</sub>H<sub>2n−2</sub></td><td>-ин</td></tr>
+    <tr><td>Алкадиены</td><td>две двойные C=C</td><td>C<sub>n</sub>H<sub>2n−2</sub></td><td>-диен</td></tr>
+    <tr><td>Циклоалканы</td><td>одинарные, цепь замкнута в кольцо</td><td>C<sub>n</sub>H<sub>2n</sub></td><td>цикло…ан</td></tr>
+  </table></div>
+  <p><b>Изомеры</b> — одинаковая молекулярная формула, разное строение. <b>Гомологи</b> — одно строение (тот же класс), отличаются на CH<sub>2</sub>.</p>
+  <p><b>Виды изомерии:</b> углеродного скелета (цепь разветвлена по-другому); положения кратной связи (двойная/тройная связь в другом месте); межклассовая (другой класс с той же формулой: алкены ↔ циклоалканы, алкадиены ↔ алкины); геометрическая, цис-/транс- (у двойной связи заместители по одну или по разные стороны).</p>
+  <p><b>Как читать название:</b> корень — длина главной цепи (мет-1, эт-2, проп-3, бут-4, пент-5, гекс-6, гепт-7), суффикс — класс, цифра после суффикса — с какого атома начинается кратная связь, цифры впереди — где стоят радикалы (метил- = CH<sub>3</sub>).</p>
+</details>
+
+<div id="tasks"></div>
+
+<script>
+(function () {
+  const track = (type, data) => window.Portal && Portal.track(type, data);
+  const LEVELS = ["С чего начать", "Подробный план", "Объясняю с нуля"];
+
+  // Структурная формула: m — атомы главной цепи, b — связи между ними, d/u — радикалы снизу/сверху над атомом i.
+  function lbl(s) {
+    return s.replace(/(\d+)/g, '<tspan font-size="11" dy="4">$1</tspan><tspan dy="-4"></tspan>');
+  }
+  const wOf = (s) => s.replace(/\d/g, "").length * 11 + (s.match(/\d/g) || []).length * 7 + 4;
+  function chain(f) {
+    const GAP = 26, Y = f.u ? 50 : 22;
+    let x = 6, xs = [];
+    f.m.forEach((a, i) => { xs.push([x, wOf(a)]); x += wOf(a) + (i < f.m.length - 1 ? GAP : 0); });
+    const H = Y + (f.d ? 46 : 12);
+    let g = "";
+    f.m.forEach((a, i) => {
+      const [x0, w] = xs[i], cx = x0 + w / 2;
+      g += '<text stroke="none" x="' + cx + '" y="' + Y + '" text-anchor="middle">' + lbl(a) + "</text>";
+      if (i < f.m.length - 1) {
+        const x1 = x0 + w + 2, x2 = xs[i + 1][0] - 2, y = Y - 5, k = f.b[i];
+        const offs = k === "=" ? [-2.5, 2.5] : k === "≡" ? [-4, 0, 4] : [0];
+        offs.forEach((o) => { g += '<line x1="' + x1 + '" y1="' + (y + o) + '" x2="' + x2 + '" y2="' + (y + o) + '"/>'; });
+      }
+      [["d", 1], ["u", -1]].forEach(([key, dir]) => {
+        if (!f[key] || !f[key][i]) return;
+        const yb = dir > 0 ? Y + 4 : Y - 16, ye = dir > 0 ? Y + 20 : Y - 32;
+        g += '<line x1="' + cx + '" y1="' + yb + '" x2="' + cx + '" y2="' + ye + '"/>';
+        g += '<text stroke="none" x="' + cx + '" y="' + (dir > 0 ? Y + 36 : Y - 38) + '" text-anchor="middle">' + lbl(f[key][i]) + "</text>";
+      });
+    });
+    return '<div class="f"><svg width="' + (x + 6) + '" height="' + H + '" font-family="Georgia, serif" font-size="17" stroke="#1f2430" stroke-width="1.4" fill="#1f2430">' + g + "</svg></div>";
+  }
+  function ring(labels, dbl) {
+    const P = [[30, 22], [110, 22], [110, 92], [30, 92]];
+    let g = "";
+    for (let i = 0; i < 4; i++) {
+      const a = P[i], b = P[(i + 1) % 4];
+      const hor = a[1] === b[1];
+      const sx = hor ? 22 : 0, sy = hor ? 0 : 14;
+      const x1 = a[0] + Math.sign(b[0] - a[0]) * sx, y1 = a[1] - 5 + Math.sign(b[1] - a[1]) * sy;
+      const x2 = b[0] - Math.sign(b[0] - a[0]) * sx, y2 = b[1] - 5 - Math.sign(b[1] - a[1]) * sy;
+      const offs = dbl === i ? [-2.5, 2.5] : [0];
+      offs.forEach((o) => { g += '<line x1="' + (x1 + (hor ? 0 : o)) + '" y1="' + (y1 + (hor ? o : 0)) + '" x2="' + (x2 + (hor ? 0 : o)) + '" y2="' + (y2 + (hor ? o : 0)) + '"/>'; });
+      g += '<text stroke="none" x="' + a[0] + '" y="' + a[1] + '" text-anchor="middle">' + lbl(labels[i]) + "</text>";
+    }
+    return '<div class="f"><svg width="150" height="104" font-family="Georgia, serif" font-size="17" stroke="#1f2430" stroke-width="1.4" fill="#1f2430">' + g + "</svg></div>";
+  }
+
+  const F = {
+    dmb: chain({ m: ["CH3", "CH", "CH", "CH3"], b: "---", d: { 1: "CH3", 2: "CH3" } }),
+    mpen: chain({ m: ["CH2", "CH", "CH", "CH2", "CH3"], b: "=---", d: { 2: "CH3" } }),
+    mhex: chain({ m: ["CH3", "C", "C", "CH", "CH2", "CH3"], b: "-≡---", d: { 3: "CH3" } }),
+    isopr: chain({ m: ["CH2", "C", "CH", "CH2"], b: "=-=", d: { 1: "CH3" } }),
+    but1: chain({ m: ["CH2", "CH", "CH2", "CH3"], b: "=--" }),
+    hex1: chain({ m: ["CH2", "CH", "CH2", "CH2", "CH2", "CH3"], b: "=----" }),
+    but2: chain({ m: ["CH3", "CH", "CH", "CH3"], b: "-=-" }),
+    mprop: chain({ m: ["CH2", "C", "CH3"], b: "=-", d: { 1: "CH3" } }),
+    cbut: ring(["CH2", "CH2", "CH2", "CH2"]),
+    cbuten: ring(["CH", "CH", "CH2", "CH2"], 0),
+    pent: chain({ m: ["CH3", "CH2", "CH2", "CH2", "CH3"], b: "----" }),
+    mbut: chain({ m: ["CH3", "CH", "CH2", "CH3"], b: "---", d: { 1: "CH3" } }),
+    dmprop: chain({ m: ["CH3", "C", "CH3"], b: "--", d: { 1: "CH3" }, u: { 1: "CH3" } }),
+    bd13: chain({ m: ["CH2", "CH", "CH", "CH2"], b: "=-=" }),
+    bd12: chain({ m: ["CH2", "C", "CH", "CH3"], b: "==-" }),
+    butyn1: chain({ m: ["CH", "C", "CH2", "CH3"], b: "≡--" }),
+    butyn2: chain({ m: ["CH3", "C", "C", "CH3"], b: "-≡-" })
+  };
+
+  const TASKS = [
+    {
+      n: 1, title: "Задание 1. Структурные формулы",
+      q: "Напишите структурные формулы веществ: а) 2,3-диметилбутан; б) 3-метилпентен-1; в) 4-метилгексин-2; г) 2-метилбутадиен-1,3.",
+      items: [
+        {
+          id: "1a", title: "а) 2,3-диметилбутан",
+          hints: [
+            "Название читай с конца: «бутан» — главная цепь и класс, «2,3-диметил» — что и куда присоединить.",
+            "1) «бут» = 4 атома C, «-ан» = все связи одинарные. 2) Пронумеруй C1–C4. 3) «ди» = два радикала метил (CH₃), «2,3» — к C2 и C3. 4) Допиши атомы H так, чтобы у каждого C было 4 связи.",
+            "Углерод всегда четырёхвалентен: 4 черточки-связи у каждого атома C. Крайний C цепи связан с одним соседом — ему нужно ещё 3 H (CH₃). Средний C связан с двумя соседями по цепи и одним метилом — значит, 3 связи заняты и нужен 1 H (CH). Так и получаем CH₃–CH–CH–CH₃, где под вторым и третьим атомом висят CH₃."
+          ],
+          sol: () => "<p>Главная цепь — 4 атома C, связи одинарные, метилы у C2 и C3:</p>" + F.dmb +
+            "<p>Проверка по формуле алканов: 6 атомов C → C<sub>6</sub>H<sub>14</sub> = C<sub>n</sub>H<sub>2n+2</sub>. ✔</p>"
+        },
+        {
+          id: "1b", title: "б) 3-метилпентен-1",
+          hints: [
+            "«пент» — 5 атомов в цепи, «-ен-1» — двойная связь начинается у C1, «3-метил» — радикал у C3.",
+            "1) Нарисуй 5 атомов C. 2) Между C1 и C2 поставь двойную связь. 3) К C3 присоедини CH₃. 4) Расставь H: у C1 две связи заняты двойной связью → CH₂; у C2 три связи (двойная + одинарная) → CH; у C3 три соседа → CH.",
+            "Двойная связь «съедает» две из четырёх валентностей углерода. Поэтому у C1 (только двойная связь с C2) остаётся место для 2 атомов H — это CH₂=. У C2: двойная к C1 и одинарная к C3, всего 3 связи → 1 H. У C3: соседи C2, C4 и метил → 1 H. Дальше обычный хвост –CH₂–CH₃."
+          ],
+          sol: () => "<p>Цепь из 5 атомов C, двойная связь C1=C2, метил у C3:</p>" + F.mpen +
+            "<p>Это алкен: C<sub>6</sub>H<sub>12</sub> = C<sub>n</sub>H<sub>2n</sub>. ✔</p>"
+        },
+        {
+          id: "1v", title: "в) 4-метилгексин-2",
+          hints: [
+            "«гекс» — 6 атомов в цепи, «-ин-2» — тройная связь между C2 и C3, «4-метил» — радикал у C4.",
+            "1) Нарисуй 6 атомов C. 2) Между C2 и C3 — тройная связь C≡C. 3) К C4 присоедини CH₃. 4) Атомы при тройной связи: C2 связан с C1 одинарной и с C3 тройной — все 4 валентности заняты, водорода нет. Так же у C3.",
+            "Тройная связь занимает три валентности из четырёх. Атом C2 имеет ещё одну связь с C1 — итого 4, значит, H у него нет, пишем просто C. То же у C3 (тройная к C2 + одинарная к C4). Получается фрагмент –C≡C– без водородов. У C4 три соседа (C3, C5 и метил) → CH."
+          ],
+          sol: () => "<p>Цепь из 6 атомов C, тройная связь C2≡C3, метил у C4:</p>" + F.mhex +
+            "<p>Всего атомов C: 6 в цепи + 1 в метиле = 7. Алкин: C<sub>7</sub>H<sub>12</sub> = C<sub>n</sub>H<sub>2n−2</sub>. ✔</p>"
+        },
+        {
+          id: "1g", title: "г) 2-метилбутадиен-1,3",
+          hints: [
+            "«бута» — 4 атома, «-диен-1,3» — две двойные связи: от C1 и от C3, «2-метил» — радикал у C2.",
+            "1) 4 атома C. 2) Двойные связи C1=C2 и C3=C4, между C2 и C3 — одинарная. 3) К C2 присоедини CH₃. 4) У C2: двойная к C1, одинарная к C3, одинарная к метилу = 4 связи → водорода нет.",
+            "«Диен» значит две двойные связи, цифры 1 и 3 — номера атомов, с которых каждая начинается: C1=C2 и C3=C4. Между ними остаётся обычная одинарная связь — это сопряжённый диен. Это вещество называют изопреном: из него состоит натуральный каучук."
+          ],
+          sol: () => "<p>Цепь из 4 атомов C, двойные связи C1=C2 и C3=C4, метил у C2:</p>" + F.isopr +
+            "<p>Тривиальное название — изопрен. Алкадиен: C<sub>5</sub>H<sub>8</sub> = C<sub>n</sub>H<sub>2n−2</sub>. ✔</p>"
+        }
+      ]
+    },
+    {
+      n: 2, title: "Задание 2. Гомолог и изомеры для CH₃–CH₂–CH=CH₂",
+      q: "Для вещества CH₃–CH₂–CH=CH₂: а) напишите формулу его гомолога с шестью атомами углерода; б) назовите вещество; в) изобразите изомеры данного вещества и назовите их.",
+      items: [
+        {
+          id: "2a", title: "а) и б) Название вещества и гомолог с 6 атомами C",
+          hints: [
+            "Сначала определи класс: в формуле есть одна двойная связь. Гомолог — тот же класс и то же строение, только цепь длиннее.",
+            "1) Пронумеруй цепь с того конца, ближе к которому двойная связь: CH₂=CH–CH₂–CH₃ — двойная связь у C1. 2) 4 атома, алкен → бутен-1. 3) Гомолог с 6 атомами: оставь двойную связь у C1 и удлини цепь на две группы CH₂.",
+            "Гомологи отличаются на одну или несколько групп CH₂ и относятся к одному классу. Бутен-1 — это C₄H₈. Добавляем две группы CH₂: C₆H₁₂. Строение сохраняем: двойная связь в начале цепи, цепь неразветвлённая — получаем гексен-1. Направление записи формулы не важно: CH₃–CH₂–CH=CH₂ и CH₂=CH–CH₂–CH₃ — одно и то же вещество."
+          ],
+          sol: () => "<p>Данное вещество — <span class='ans'>бутен-1</span> (C<sub>4</sub>H<sub>8</sub>, алкен):</p>" + F.but1 +
+            "<p>Гомолог с 6 атомами C — <span class='ans'>гексен-1</span> (C<sub>6</sub>H<sub>12</sub>):</p>" + F.hex1
+        },
+        {
+          id: "2v", title: "в) Изомеры бутена-1",
+          hints: [
+            "Изомеры — та же формула C₄H₈, но другое строение. Подумай, что можно поменять: место двойной связи, форму цепи, класс вещества.",
+            "1) Передвинь двойную связь в середину → бутен-2. 2) Сделай цепь разветвлённой: 3 атома в цепи + метил → 2-метилпропен. 3) Формуле CₙH₂ₙ отвечают и циклоалканы → замкни 4 атома в кольцо: циклобутан.",
+            "Перебираем по видам изомерии. Положение двойной связи: у 4 атомов она может стоять только у C1 или у C2 — значит, бутен-2. Скелет: из 4 атомов можно сделать только одну разветвлённую цепь — 3 + 1 → 2-метилпропен (двойная связь у C1, метил у C2). Межклассовая: алкены и циклоалканы имеют общую формулу CₙH₂ₙ → циклобутан (и метилциклопропан). У бутена-2 есть ещё геометрические изомеры: цис- (оба CH₃ по одну сторону от двойной связи) и транс- (по разные)."
+          ],
+          sol: () => "<p><span class='type'>положения двойной связи</span> <b>бутен-2</b>:</p>" + F.but2 +
+            "<p><span class='type'>углеродного скелета</span> <b>2-метилпропен</b>:</p>" + F.mprop +
+            "<p><span class='type'>межклассовая</span> <b>циклобутан</b> (циклоалкан, тоже C<sub>4</sub>H<sub>8</sub>):</p>" + F.cbut +
+            "<p><span class='type'>геометрическая</span> у бутена-2: <b>цис-бутен-2</b> (обе группы CH<sub>3</sub> по одну сторону от C=C) и <b>транс-бутен-2</b> (по разные стороны). У самого бутена-1 цис-/транс-изомеров нет: у C1 два одинаковых атома H.</p>"
+        }
+      ]
+    },
+    {
+      n: 3, title: "Задание 3. По два изомера, тип изомерии",
+      q: "Составьте по два изомера для: а) пентана; б) бутена-1; в) бутадиена-1,3. Укажите тип изомерии.",
+      items: [
+        {
+          id: "3a", title: "а) Пентан C₅H₁₂",
+          hints: [
+            "У алканов нет кратных связей и нет межклассовых изомеров — менять можно только форму цепи.",
+            "1) Пентан — 5 атомов в прямой цепи. 2) Сократи цепь до 4 и один атом отправь в метил → 2-метилбутан. 3) Сократи до 3 и два атома — в метилы у среднего атома → 2,2-диметилпропан.",
+            "Изомеры обязаны иметь ту же формулу C₅H₁₂: считай атомы C — всегда 5. Метил нельзя ставить к крайнему атому: тогда цепь просто станет длиннее, и выйдет тот же пентан. Поэтому радикал ставим ко второму атому. В 2,2-диметилпропане центральный атом C связан с четырьмя группами CH₃ и водорода не имеет."
+          ],
+          sol: () => "<p>Исходный пентан:</p>" + F.pent +
+            "<p><span class='type'>углеродного скелета</span> <b>2-метилбутан</b>:</p>" + F.mbut +
+            "<p><span class='type'>углеродного скелета</span> <b>2,2-диметилпропан</b>:</p>" + F.dmprop
+        },
+        {
+          id: "3b", title: "б) Бутен-1 C₄H₈",
+          hints: [
+            "Для алкенов доступно больше видов изомерии: положение двойной связи, скелет, межклассовая (циклоалканы).",
+            "Возьми два разных вида, чтобы показать разницу: 1) двойную связь — в середину цепи (бутен-2); 2) цепь — разветвлённую (2-метилпропен). Можно и третий: циклобутан.",
+            "То же самое мы перебирали в задании 2в. Важно указать тип рядом с каждым изомером: бутен-2 — изомер положения кратной связи (скелет тот же, связь в другом месте); 2-метилпропен — изомер углеродного скелета; циклобутан — межклассовый изомер (другой класс — циклоалканы, а формула та же, C₄H₈)."
+          ],
+          sol: () => "<p><span class='type'>положения двойной связи</span> <b>бутен-2</b>:</p>" + F.but2 +
+            "<p><span class='type'>углеродного скелета</span> <b>2-метилпропен</b>:</p>" + F.mprop +
+            "<p>Можно привести и <span class='type'>межклассовый</span> изомер — <b>циклобутан</b>.</p>"
+        },
+        {
+          id: "3v", title: "в) Бутадиен-1,3 C₄H₆",
+          hints: [
+            "У алкадиенов та же общая формула, что у алкинов: CₙH₂ₙ₋₂. Это подсказка для межклассовой изомерии.",
+            "1) Передвинь одну двойную связь так, чтобы обе шли от соседних атомов: C1=C2=C3 → бутадиен-1,2. 2) Замени две двойные связи одной тройной → бутин-1 (C₄H₆, алкин).",
+            "Формула бутадиена-1,3 — C₄H₆. Изомер положения кратных связей: двойные связи у C1 и C2 → CH₂=C=CH–CH₃, бутадиен-1,2. Межклассовый изомер: алкин с 4 атомами — бутин-1 CH≡C–CH₂–CH₃ (или бутин-2 CH₃–C≡C–CH₃). Проверь водород: у всех трёх по 6 атомов H."
+          ],
+          sol: () => "<p>Исходный бутадиен-1,3:</p>" + F.bd13 +
+            "<p><span class='type'>положения двойных связей</span> <b>бутадиен-1,2</b>:</p>" + F.bd12 +
+            "<p><span class='type'>межклассовая</span> <b>бутин-1</b> (алкин):</p>" + F.butyn1 +
+            "<p>Ещё подходят: бутин-2 (межклассовая):</p>" + F.butyn2 +
+            "<p>и циклобутен (межклассовая, циклоалкен):</p>" + F.cbuten
+        }
+      ]
+    }
+  ];
+
+  const root = document.getElementById("tasks");
+  TASKS.forEach((t) => {
+    const box = document.createElement("section");
+    box.className = "task";
+    box.innerHTML = "<h2>" + t.title + "</h2><p class='q'>" + t.q + "</p>";
+    t.items.forEach((it) => {
+      const el = document.createElement("div");
+      el.className = "item";
+      el.innerHTML = "<h3>" + it.title + "</h3><div class='steps'><button type='button' class='h'>Подсказка 1 из 3: " + LEVELS[0] + "</button>" +
+        "<button type='button' class='sol'>Показать решение</button><button type='button' class='ai' hidden>Спросить помощника</button></div><div class='out'></div>";
+      const hBtn = el.querySelector(".h"), sBtn = el.querySelector(".sol"), aBtn = el.querySelector(".ai"), out = el.querySelector(".out");
+      let lvl = 0, shown = false;
+      hBtn.onclick = () => {
+        const d = document.createElement("div");
+        d.className = "hint";
+        d.innerHTML = "<b>" + LEVELS[lvl] + ".</b> " + it.hints[lvl];
+        out.insertBefore(d, out.querySelector(".sol-box"));
+        lvl++;
+        track("him_hint", { task: it.id, level: lvl });
+        if (lvl < 3) hBtn.textContent = "Подсказка " + (lvl + 1) + " из 3: " + LEVELS[lvl];
+        else { hBtn.disabled = true; hBtn.textContent = "Все подсказки открыты"; }
+      };
+      sBtn.onclick = () => {
+        if (shown) return;
+        shown = true;
+        const d = document.createElement("div");
+        d.className = "sol-box";
+        d.innerHTML = it.sol();
+        out.appendChild(d);
+        sBtn.disabled = true;
+        track("him_solution", { task: it.id, hint: lvl });
+      };
+      const showAi = () => { aBtn.hidden = !window.PortalAssistant; };
+      showAi();
+      document.addEventListener("portal-assistant-ready", showAi);
+      aBtn.onclick = () => {
+        if (!window.PortalAssistant) return;
+        track("him_ai", { task: it.id });
+        PortalAssistant.ask("Химия, самостоятельная «Углеводороды», вариант 1. " + t.q + " Пункт: " + it.title + ". Объясни, пожалуйста, ");
+      };
+      box.appendChild(el);
+    });
+    root.appendChild(box);
+  });
+
+  const about = document.getElementById("about");
+  about.open = localStorage.getItem("uchportal-about") !== "closed";
+  about.addEventListener("toggle", () => localStorage.setItem("uchportal-about", about.open ? "open" : "closed"));
+})();
+</script>
+</body>
+</html>

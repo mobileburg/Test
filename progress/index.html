@@ -247,6 +247,9 @@ window.addEventListener("DOMContentLoaded", async () => {
         case "mod_skip": return "Модуль: перешёл к другому уравнению, не решив (" + (MOD[d.topic] || d.topic) + ")";
         case "mod_hand": return d.ok ? "Модуль: распознан ответ от руки (" + (MOD[d.topic] || d.topic) + ")" : "<span class='bad'>Не удалось распознать запись от руки</span>";
         case "mod_ai": return "Спросил помощника про уравнение с модулем (" + (MOD[d.topic] || d.topic) + ")";
+        case "him_hint": return "Химия, углеводороды: открыл подсказку " + d.level + " из 3 (задание " + esc(d.task) + ")";
+        case "him_solution": return "Химия, углеводороды: открыл решение задания " + esc(d.task) + (d.hint ? " (после подсказок: " + d.hint + ")" : " (без подсказок)");
+        case "him_ai": return "Химия, углеводороды: спросил помощника (задание " + esc(d.task) + ")";
         case "lit_run": return "Тест «" + esc(d.title || "Литература") + "»: " + d.correct + " из " + d.total + (d.correct === d.total ? " — <span class='ok'>всё верно</span>" : "");
         default: return esc(e.type);
       }
