@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генеалогическое дело — Горшечниковы</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="tree.css">
+<script src="../assets/portal-config.js"></script>
+<script src="../assets/portal.js" defer></script>
+</head>
+<body>
+
+<p class="crumbs"><a href="../index.html">Главная</a> / Генеалогическое дело</p>
+<h1>Генеалогическое дело</h1>
+<p class="lead">
+  Публичный черновик родословной семьи Горшечниковых и Голубцовых.
+  Собран Денисом Юрьевичем Горшечниковым, чтобы родственники могли посмотреть схему
+  и прислать недостающие даты, места и имена.
+  Обновлено: <span id="genea-updated">—</span>.
+</p>
+
+<nav class="genea-tabs" aria-label="Ветки древа">
+  <button type="button" data-panel="direct" aria-selected="true">Прямая линия</button>
+  <button type="button" data-panel="gorsh">Горшечниковы</button>
+  <button type="button" data-panel="golub">Голубцовы</button>
+  <button type="button" data-panel="gaps">Что ещё нужно</button>
+  <button type="button" data-panel="help">Дополнить сведения</button>
+</nav>
+
+<div class="tree-scroll genea-panel" data-panel="direct" id="panel-direct"></div>
+<div class="tree-scroll genea-panel" data-panel="gorsh" id="panel-gorsh" hidden></div>
+<div class="tree-scroll genea-panel" data-panel="golub" id="panel-golub" hidden></div>
+
+<section class="genea-panel" data-panel="gaps" id="panel-gaps" hidden></section>
+
+<section class="genea-panel" data-panel="help" hidden>
+  <h2>Прислать дополнение</h2>
+  <p class="form-hint">
+    Напишите, о ком речь и что помните: даты рождения и смерти, места, имена супругов и детей, фото, документы.
+    Письмо откроется в вашей почте на адрес Дениса.
+  </p>
+  <form class="form-box" id="genea-form">
+    <label for="who">Как вас зовут</label>
+    <input id="who" name="who" autocomplete="name" placeholder="Например: Людмила Хромыхина">
+
+    <label for="about">О ком сведения</label>
+    <input id="about" name="about" placeholder="Например: Иван Горшечников, дед">
+
+    <label for="facts">Что известно</label>
+    <textarea id="facts" name="facts" placeholder="Даты, места, имена, детали службы, захоронение…"></textarea>
+
+    <label for="contact">Как с вами связаться</label>
+    <input id="contact" name="contact" placeholder="телефон, WhatsApp или e-mail">
+
+    <div class="form-actions">
+      <button type="submit">Открыть письмо</button>
+      <a class="btn secondary" href="https://pamyat-naroda.ru/" target="_blank" rel="noopener">Память народа</a>
+      <a class="btn secondary" href="https://www.podvignaroda.ru/" target="_blank" rel="noopener">Подвиг народа</a>
+    </div>
+  </form>
+
+  <h2>Подсказки для поиска по ВОВ</h2>
+  <ul class="branch-list">
+    <li><b>Иван Горшечников</b> — политрук, призыв из Кяхтинского района (Бурятия). Смотреть наградной лист.</li>
+    <li><b>Алексей Павлович Голубцов</b> — около 1914 г.р., призыв из Усольского района.</li>
+  </ul>
+</section>
+
+<script src="data.js"></script>
+<script src="tree.js"></script>
+</body>
+</html>
